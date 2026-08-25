@@ -8,10 +8,20 @@ use uuid::Uuid;
 #[command(about = "HomeForge Unified Homelab Infrastructure-as-Code & Swarm CLI")]
 #[command(version = "0.1.0")]
 struct Cli {
-    #[arg(short, long, env = "HF_API_URL", default_value = "http://127.0.0.1:8080")]
+    #[arg(
+        short,
+        long,
+        env = "HF_API_URL",
+        default_value = "http://127.0.0.1:8080"
+    )]
     api_url: String,
 
-    #[arg(short, long, env = "HF_CLUSTER_SECRET", default_value = "dev-secret-key")]
+    #[arg(
+        short,
+        long,
+        env = "HF_CLUSTER_SECRET",
+        default_value = "dev-secret-key"
+    )]
     secret: String,
 
     #[command(subcommand)]
@@ -120,14 +130,18 @@ async fn main() -> anyhow::Result<()> {
                         if nodes.is_empty() {
                             println!("ℹ️  No active nodes currently registered.");
                         } else {
-                            println!("{:<20} {:<15} {:<10} {:<12} {:<10} {:<10}", 
-                                "NODE ID", "ROLE", "CPU LOAD", "MEM FREE", "TEMP", "WORKERS");
+                            println!(
+                                "{:<20} {:<15} {:<10} {:<12} {:<10} {:<10}",
+                                "NODE ID", "ROLE", "CPU LOAD", "MEM FREE", "TEMP", "WORKERS"
+                            );
                             println!("{}", "-".repeat(80));
                             for n in nodes {
-                                let temp_str = n.temperature_celsius
+                                let temp_str = n
+                                    .temperature_celsius
                                     .map(|t| format!("{:.1}°C", t))
                                     .unwrap_or_else(|| "N/A".into());
-                                println!("{:<20} {:<15?} {:<10.2} {:<12} {:<10} {}/{}",
+                                println!(
+                                    "{:<20} {:<15?} {:<10.2} {:<12} {:<10} {}/{}",
                                     n.node_id,
                                     n.role,
                                     n.cpu_load_avg_1m,

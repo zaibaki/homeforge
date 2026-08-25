@@ -17,10 +17,20 @@ struct Args {
     #[arg(short, long, env = "HF_NODE_ID", default_value = "scraper-node-01")]
     node_id: String,
 
-    #[arg(short, long, env = "HF_API_URL", default_value = "http://127.0.0.1:8080")]
+    #[arg(
+        short,
+        long,
+        env = "HF_API_URL",
+        default_value = "http://127.0.0.1:8080"
+    )]
     api_url: String,
 
-    #[arg(short, long, env = "HF_CLUSTER_SECRET", default_value = "dev-secret-key")]
+    #[arg(
+        short,
+        long,
+        env = "HF_CLUSTER_SECRET",
+        default_value = "dev-secret-key"
+    )]
     secret: String,
 
     #[arg(short, long, env = "HF_MAX_WORKERS", default_value = "2")]

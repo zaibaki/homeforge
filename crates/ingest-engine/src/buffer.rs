@@ -11,7 +11,10 @@ pub struct IngestionPipeline {
 }
 
 impl IngestionPipeline {
-    pub fn new(storage: Arc<dyn StorageSink>, capacity: usize) -> (Self, tokio::task::JoinHandle<()>) {
+    pub fn new(
+        storage: Arc<dyn StorageSink>,
+        capacity: usize,
+    ) -> (Self, tokio::task::JoinHandle<()>) {
         let (sender, mut receiver) = mpsc::channel::<IngestPayload>(capacity);
         let sink = storage.clone();
 

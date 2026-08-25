@@ -6,9 +6,7 @@ use axum::{
     Json, Router,
 };
 use clap::Parser;
-use homeforge_common::{
-    IngestAck, IngestPayload, NodeTelemetry, PlatformError, ScraperTask,
-};
+use homeforge_common::{IngestAck, IngestPayload, NodeTelemetry, PlatformError, ScraperTask};
 use homeforge_ingest::{IngestionPipeline, MemorySink};
 use std::collections::HashMap;
 use std::net::SocketAddr;
@@ -25,7 +23,12 @@ struct Args {
     #[arg(short, long, env = "HF_BIND_ADDR", default_value = "0.0.0.0:8080")]
     bind_addr: String,
 
-    #[arg(short, long, env = "HF_CLUSTER_SECRET", default_value = "dev-secret-key")]
+    #[arg(
+        short,
+        long,
+        env = "HF_CLUSTER_SECRET",
+        default_value = "dev-secret-key"
+    )]
     secret: String,
 }
 
@@ -66,7 +69,12 @@ async fn main() -> anyhow::Result<()> {
         .route("/api/v1/ingest/records", post(ingest_records_handler))
         .route("/api/v1/data/records", get(query_records_handler))
         .layer(TraceLayer::new_for_http())
-        .layer(CorsLayer::new().allow_origin(Any).allow_methods(Any).allow_headers(Any))
+        .layer(
+            CorsLayer::new()
+                .allow_origin(Any)
+                .allow_methods(Any)
+                .allow_headers(Any),
+        )
         .with_state(state);
 
     let addr: SocketAddr = args.bind_addr.parse()?;
@@ -98,7 +106,10 @@ async fn dispatch_task_handler(
     let mut tasks = state.tasks.write().await;
     tasks.push(task.clone());
     tracing::info!(task_id = %task.task_id, target = %task.target_url, "Task dispatched");
-    (StatusCode::CREATED, Json(serde_json::json!({ "status": "enqueued", "task_id": task.task_id })))
+    (
+        StatusCode::CREATED,
+        Json(serde_json::json!({ "status": "enqueued", "task_id": task.task_id })),
+    )
 }
 
 // Scraper agent worker pulls pending tasks

@@ -104,7 +104,10 @@ fn extract_kb(line: &str) -> Option<u64> {
 
 fn num_cpus() -> usize {
     if let Ok(content) = fs::read_to_string("/proc/cpuinfo") {
-        let count = content.lines().filter(|l| l.starts_with("processor")).count();
+        let count = content
+            .lines()
+            .filter(|l| l.starts_with("processor"))
+            .count();
         if count > 0 {
             return count;
         }
