@@ -1,0 +1,31 @@
+---
+- name: Install security and monitoring packages
+  ansible.builtin.apt:
+    name:
+      - ufw
+      - fail2ban
+      - ca-certificates
+      - htop
+      - jq
+    state: present
+    update_cache: yes
+
+- name: Apply sysctl security configuration
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-homeforge-security.conf
+    content: |
+      net.ipv4.conf.all.rp_filter = 1
+      net.ipv4.conf.default.rp_filter = 1
+      net.ipv4.icmp_echo_ignore_broadcasts = 1
+      net.ipv4.tcp_syncookies = 1
+      fs.protected_hardlinks = 1
+      fs.protected_symlinks = 1
+      vm.swappiness = 10
+    mode: '0644'
+  notify: Reload sysctl
+
+- name: Enable UFW Firewall
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming

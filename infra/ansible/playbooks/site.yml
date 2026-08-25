@@ -1,0 +1,28 @@
+---
+- name: Apply Base Security & Hardening across Homelab
+  hosts: all
+  become: true
+  roles:
+    - security
+
+- name: Deploy Core Services & Gateway
+  hosts: core_servers
+  become: true
+  tasks:
+    - name: Ensure HomeForge systemd service is active
+      ansible.builtin.systemd:
+        name: homeforge-api
+        state: started
+        enabled: true
+      ignore_errors: true
+
+- name: Deploy Scraper Agents to Legacy Hardware
+  hosts: scraper_nodes
+  become: true
+  tasks:
+    - name: Ensure HomeForge Agent service is active
+      ansible.builtin.systemd:
+        name: homeforge-agent
+        state: started
+        enabled: true
+      ignore_errors: true

@@ -1,0 +1,8 @@
+# Example SOPS configuration for HomeForge
+# Rename to .sops.yaml in your root repository once age keys are generated
+creation_rules:
+  - path_regex: infra/secrets/.*\.enc\.yaml$
+    key_groups:
+      - age:
+          # Replace with your public age key from ~/.config/sops/age/keys.txt
+          - "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p"

@@ -1,0 +1,55 @@
+# Rust artifacts
+target/
+**/*.rs.bk
+*.pdb
+
+# Environment & Secrets (NEVER commit plaintext secrets)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.pfx
+*.p12
+*.age-key
+*.secret
+secrets/decrypted/
+!infra/security/sops-public-keys/
+
+# Terraform / OpenTofu
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!example.tfvars
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ansible
+*.retry
+.ansible/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.log
+tmp/
+dist/
+
+# Scraper data dumps / temporary cache
+data/cache/
+data/scraped_raw/
+data/minio/
+data/postgres/
+data/nats/

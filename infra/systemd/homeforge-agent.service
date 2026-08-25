@@ -1,0 +1,28 @@
+[Unit]
+Description=HomeForge Scraper Agent Daemon
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=homeforge
+Group=homeforge
+ExecStart=/usr/local/bin/homeforge-agent
+Restart=always
+RestartSec=5s
+
+# Sandboxing & Resource constraints for older CPUs
+CPUQuota=80%
+MemoryMax=512M
+MemoryHigh=400M
+MemorySwapMax=0
+Nice=10
+
+# Security hardening
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[core_servers]
+%{ for s in core_servers ~}
+${s.hostname} ansible_host=${s.ip} ansible_user=root
+%{ endfor ~}
+
+[scraper_nodes]
+%{ for n in scraper_nodes ~}
+${n.hostname} ansible_host=${n.ip} ansible_user=root
+%{ endfor ~}
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3
