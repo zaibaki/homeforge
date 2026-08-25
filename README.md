@@ -2,7 +2,7 @@
 
 > Production-grade, Zero-Trust Infrastructure-as-Code platform and distributed scraping swarm engineered for heterogeneous homelab environments.
 
-[![Rust CI](https://github.com/infra_as_code_home/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/infra_as_code_home/actions/workflows/rust-ci.yml)
+[![Rust CI](https://github.com/zaibaki/infra_as_code_home/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/zaibaki/infra_as_code_home/actions/workflows/rust-ci.yml)
 [![License](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
 
 ---
